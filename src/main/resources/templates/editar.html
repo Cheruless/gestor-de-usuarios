@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar usuario</title>
+</head>
+<body>
+    <form th:action="@{/editar}" th:object="${usuario}" method="post">
+        <input type="hidden" name="username" th:value="${usuario.username}" />
+        <label>Nombre</label>
+        <input type="text" th:value="*{nombre}" th:field="*{nombre}"/>
+        <label>Apellido</label>
+        <input type="text" th:value="*{apellido}" th:field="*{apellido}"/>
+        <label>Email</label>
+        <input type="email" th:value="*{email}" th:field="*{email}"/>
+        <label>Contraseña</label>
+        <input type="text" th:value="*{password}" th:field="*{password}"/>
+        <button type="submit">Guardar</button>
+    </form>
+</body>
+</html>

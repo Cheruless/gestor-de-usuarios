@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<fieldset>
+    <legend>Eliminar usuario</legend>
+    <form th:action="@{/eliminar}" th:object="${usuario}" method="post">
+        <input type="hidden" th:field="*{nombre}" />
+        <input type="hidden" th:field="*{apellido}" />
+        <input type="hidden" th:field="*{username}" />
+        <input type="hidden" th:field="*{password}" />
+        <input type="hidden" th:field="*{email}" />
+
+        <p><strong>Nombre:</strong> <span th:text="*{nombre}"></span></p>
+        <p><strong>Apellido:</strong> <span th:text="*{apellido}"></span></p>
+        <p><strong>Username:</strong> <span th:text="*{username}"></span></p>
+        <p><strong>Email:</strong> <span th:text="*{email}"></span></p>
+
+        <button type="submit">Eliminar</button>
+    </form>
+</fieldset>
+</body>
+</html>
